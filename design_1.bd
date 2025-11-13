@@ -1,0 +1,200 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x2096AFDBB3FF7433",
+      "device": "xc7a200tlffv1156-2L",
+      "gen_directory": "../../../../Matrix_Mult.gen/sources_1/bd/design_1",
+      "name": "design_1",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "None",
+      "tool_version": "2025.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "c_addsub_0": "",
+      "mult_gen_0": "",
+      "mult_gen_1": ""
+    },
+    "ports": {
+      "S0": {
+        "direction": "O",
+        "left": "15",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": [
+              "xilinx.com:interface:datatypes:1.0 {",
+              "DATA {datatype {name {attribs {resolve_type immediate dependency {} format string minimum {} maximum {}} value data} bitwidth {attribs {resolve_type generated dependency bitwidth format long minimum",
+              "{} maximum {}} value 16} bitoffset {attribs {resolve_type immediate dependency {} format long minimum {} maximum {}} value 0} integer {signed {attribs {resolve_type generated dependency signed format",
+              "bool minimum {} maximum {}} value TRUE}}}} DATA_WIDTH 16",
+              "}"
+            ],
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "A": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "B": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "A2": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "B2": {
+        "type": "data",
+        "direction": "I",
+        "left": "7",
+        "right": "0",
+        "parameters": {
+          "LAYERED_METADATA": {
+            "value": "undef",
+            "value_src": "default"
+          }
+        }
+      },
+      "clk": {
+        "direction": "I"
+      }
+    },
+    "components": {
+      "c_addsub_0": {
+        "vlnv": "xilinx.com:ip:c_addsub:12.0",
+        "ip_revision": "20",
+        "xci_name": "design_1_c_addsub_0_0",
+        "xci_path": "ip\\design_1_c_addsub_0_0\\design_1_c_addsub_0_0.xci",
+        "inst_hier_path": "c_addsub_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "A_Width": {
+            "value": "16"
+          },
+          "B_Value": {
+            "value": "0000000000000000"
+          },
+          "B_Width": {
+            "value": "16"
+          },
+          "Latency": {
+            "value": "1"
+          },
+          "Out_Width": {
+            "value": "16"
+          }
+        }
+      },
+      "mult_gen_0": {
+        "vlnv": "xilinx.com:ip:mult_gen:12.0",
+        "ip_revision": "23",
+        "xci_name": "design_1_mult_gen_0_0",
+        "xci_path": "ip\\design_1_mult_gen_0_0\\design_1_mult_gen_0_0.xci",
+        "inst_hier_path": "mult_gen_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "PortAWidth": {
+            "value": "8"
+          },
+          "PortBWidth": {
+            "value": "8"
+          }
+        }
+      },
+      "mult_gen_1": {
+        "vlnv": "xilinx.com:ip:mult_gen:12.0",
+        "ip_revision": "23",
+        "xci_name": "design_1_mult_gen_0_1",
+        "xci_path": "ip\\design_1_mult_gen_0_1\\design_1_mult_gen_0_1.xci",
+        "inst_hier_path": "mult_gen_1",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "PortAWidth": {
+            "value": "8"
+          },
+          "PortBWidth": {
+            "value": "8"
+          }
+        }
+      }
+    },
+    "nets": {
+      "A2_1": {
+        "ports": [
+          "A2",
+          "mult_gen_1/A"
+        ]
+      },
+      "A_1": {
+        "ports": [
+          "A",
+          "mult_gen_0/A"
+        ]
+      },
+      "B2_1": {
+        "ports": [
+          "B2",
+          "mult_gen_1/B"
+        ]
+      },
+      "B_1": {
+        "ports": [
+          "B",
+          "mult_gen_0/B"
+        ]
+      },
+      "c_addsub_0_S": {
+        "ports": [
+          "c_addsub_0/S",
+          "S0"
+        ]
+      },
+      "mult_gen_0_P": {
+        "ports": [
+          "mult_gen_0/P",
+          "c_addsub_0/A"
+        ]
+      },
+      "mult_gen_1_P": {
+        "ports": [
+          "mult_gen_1/P",
+          "c_addsub_0/B"
+        ]
+      },
+      "sim_clk_gen_0_clk": {
+        "ports": [
+          "clk",
+          "mult_gen_0/CLK",
+          "mult_gen_1/CLK",
+          "c_addsub_0/CLK"
+        ]
+      }
+    }
+  }
+}
